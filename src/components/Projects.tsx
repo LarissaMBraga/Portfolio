@@ -1,23 +1,54 @@
+
 import { useEffect, useState } from "react";
 import Container from "./Container";
 import ScrollReveal from "./ScrollRevel";
 import { Button } from "./ui/Button";
 
-const project = {
-  title: "Pokémon Explorer",
-  description:
-    "An interactive Pokémon exploration experience featuring Pokémon discovery, detailed information, and evolution navigation.",
-  technologies: ["React", "TypeScript", "Tailwind CSS", "REST API"],
-  github: "https://github.com/LarissaMBraga/Pokemon-Explorer",
-  demo: "https://pokeverselarissa.netlify.app/",
-  images: [
-    "/projects/pokemon/image1.png",
-    "/projects/pokemon/image2.png",
-    "/projects/pokemon/image3.png",
-  ],
-};
+interface Project {
+  title: string;
+  description: string;
+  technologies: string[];
+  github: string;
+  demo: string;
+  images: string[];
+}
 
-export default function Projects() {
+const projects: Project[] = [
+  {
+    title: "LoveCycle",
+    description:
+  "A menstrual cycle tracking app built with Angular and TypeScript, allowing users to track cycle phases, symptoms, mood, and personal notes.",
+    technologies: [
+      "Angular",
+      "TypeScript",
+      "SCSS",
+      "Firebase Authentication",
+      "LocalStorage",
+    ],
+    github: "https://github.com/LarissaMBraga/LoveCycle",
+    demo: "https://larissambraga.github.io/LoveCycle/",
+    images: [
+      "/projects/lovecycle/image2.png",
+      "/projects/lovecycle/image3.png",
+      "/projects/lovecycle/image4.png",
+    ],
+  },
+  {
+    title: "Pokémon Explorer",
+    description:
+      "An interactive Pokémon exploration experience featuring Pokémon discovery, detailed information, and evolution navigation.",
+    technologies: ["React", "TypeScript", "Tailwind CSS", "REST API"],
+    github: "https://github.com/LarissaMBraga/Pokemon-Explorer",
+    demo: "https://pokeverselarissa.netlify.app/",
+    images: [
+      "/projects/pokemon/image1.png",
+      "/projects/pokemon/image2.png",
+      "/projects/pokemon/image3.png",
+    ],
+  },
+];
+
+function ProjectCard({ project }: { project: Project }) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [currentImage, setCurrentImage] = useState(0);
 
@@ -47,7 +78,7 @@ export default function Projects() {
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isExpanded]);
+  }, [isExpanded, project.images.length]);
 
   const previousImage = () => {
     setCurrentImage((current) =>
@@ -61,134 +92,110 @@ export default function Projects() {
     );
   };
 
-  const openProject = () => {
-    setIsExpanded(true);
-  };
-
   const closeProject = () => {
     setIsExpanded(false);
   };
 
   return (
-    <section
-      id="projects"
-      className="border-t border-black/10 bg-[#FFFCF9] py-20 dark:border-white/10 dark:!bg-[#0A0A0A] sm:py-28"
-    >
-      <Container>
-        <ScrollReveal direction="left">
-          <div className="mb-10">
-            <p className="text-sm font-medium uppercase tracking-[0.2em] text-[#FF4D00]">
-              Selected work
-            </p>
+    <>
+      <article
+        onClick={() => setIsExpanded(true)}
+        className="group mx-auto w-full max-w-2xl cursor-pointer overflow-hidden rounded-3xl border border-black/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-white/10 dark:bg-white/[0.03]"
+      >
+        {/* Image */}
+        <div className="relative aspect-[16/9] overflow-hidden bg-[#0A0A0A]">
+          <img
+            src={project.images[currentImage]}
+            alt={`${project.title} screenshot ${currentImage + 1}`}
+            className="h-full w-full object-contain p-1 transition-transform duration-500 group-hover:scale-[1.01]"
+          />
 
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight dark:text-white sm:text-4xl">
-              Projects I've built.
-            </h2>
-          </div>
-        </ScrollReveal>
-
-        <ScrollReveal direction="right" delay={100}>
-          {/* Normal card */}
-          <article
-            onClick={openProject}
-            className="group mx-auto max-w-2xl cursor-pointer overflow-hidden rounded-3xl border border-black/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-white/10 dark:bg-white/[0.03]"
+          {/* Previous */}
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              previousImage();
+            }}
+            aria-label="Previous image"
+            className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-lg text-white opacity-0 backdrop-blur-sm transition group-hover:opacity-100 hover:bg-black/80"
           >
-            {/* Image */}
-            <div className="relative aspect-[16/9] overflow-hidden bg-[#0A0A0A]">
-              <img
-                src={project.images[currentImage]}
-                alt={`${project.title} screenshot ${currentImage + 1}`}
-                className="h-full w-full object-contain p-1 transition-transform duration-500 group-hover:scale-[1.01]"
+            ‹
+          </button>
+
+          {/* Next */}
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              nextImage();
+            }}
+            aria-label="Next image"
+            className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-lg text-white opacity-0 backdrop-blur-sm transition group-hover:opacity-100 hover:bg-black/80"
+          >
+            ›
+          </button>
+
+          {/* Indicators */}
+          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
+            {project.images.map((_, index) => (
+              <span
+                key={index}
+                className={`h-1.5 rounded-full transition-all ${
+                  index === currentImage
+                    ? "w-5 bg-white"
+                    : "w-1.5 bg-white/50"
+                }`}
               />
+            ))}
+          </div>
+        </div>
 
-              {/* Previous */}
-              <button
-                type="button"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  previousImage();
-                }}
-                aria-label="Previous image"
-                className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-lg text-white opacity-0 backdrop-blur-sm transition group-hover:opacity-100 hover:bg-black/80"
+        {/* Card information */}
+        <div className="p-5 sm:p-6">
+          <h3 className="text-xl font-semibold tracking-tight dark:text-white">
+            {project.title}
+          </h3>
+
+          <p className="mt-2 text-sm leading-6 text-black/60 dark:text-white/60">
+            {project.description}
+          </p>
+
+          <div className="mt-4 flex flex-wrap gap-2">
+            {project.technologies.map((technology) => (
+              <span
+                key={technology}
+                className="rounded-full border border-black/10 bg-black/[0.03] px-2.5 py-1 text-xs font-medium text-black/65 dark:border-white/10 dark:bg-white/[0.05] dark:text-white/65"
               >
-                ‹
-              </button>
+                {technology}
+              </span>
+            ))}
+          </div>
 
-              {/* Next */}
-              <button
-                type="button"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  nextImage();
-                }}
-                aria-label="Next image"
-                className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-lg text-white opacity-0 backdrop-blur-sm transition group-hover:opacity-100 hover:bg-black/80"
-              >
-                ›
-              </button>
+          <div className="mt-5 flex gap-3">
+            <Button
+              href={project.github}
+              target="_blank"
+              rel="noreferrer"
+              variant="ghost"
+              className="dark:border-white/15 dark:bg-white/[0.05] dark:text-white dark:hover:border-white/30"
+              onClick={(event) => event.stopPropagation()}
+            >
+              GitHub ↗
+            </Button>
 
-              {/* Indicators */}
-              <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
-                {project.images.map((_, index) => (
-                  <span
-                    key={index}
-                    className={`h-1.5 rounded-full transition-all ${
-                      index === currentImage
-                        ? "w-5 bg-white"
-                        : "w-1.5 bg-white/50"
-                    }`}
-                  />
-                ))}
-              </div>
-            </div>
-
-            {/* Card information */}
-            <div className="p-5 sm:p-6">
-              <h3 className="text-xl font-semibold tracking-tight dark:text-white">
-                {project.title}
-              </h3>
-
-              <p className="mt-2 text-sm leading-6 text-black/60 dark:text-white/60">
-                {project.description}
-              </p>
-
-              <div className="mt-4 flex flex-wrap gap-2">
-                {project.technologies.map((technology) => (
-                  <span
-                    key={technology}
-                    className="rounded-full border border-black/10 bg-black/[0.03] px-2.5 py-1 text-xs font-medium text-black/65 dark:border-white/10 dark:bg-white/[0.05] dark:text-white/65"
-                  >
-                    {technology}
-                  </span>
-                ))}
-              </div>
-
-              <div className="mt-5 flex gap-3">
-                <Button
-                  href={project.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  variant="ghost"
-                  className="dark:border-white/15 dark:bg-white/[0.05] dark:text-white dark:hover:border-white/30"
-                  onClick={(event) => event.stopPropagation()}
-                >
-                  GitHub ↗
-                </Button>
-
-                <Button
-                  href={project.demo}
-                  target="_blank"
-                  rel="noreferrer"
-                  variant="primary"
-                  onClick={(event) => event.stopPropagation()}
-                >
-                  Live Demo ↗
-                </Button>
-              </div>
-            </div>
-          </article>
-        </ScrollReveal>
-      </Container>
+            <Button
+              href={project.demo}
+              target="_blank"
+              rel="noreferrer"
+              variant="primary"
+              onClick={(event) => event.stopPropagation()}
+            >
+              Live Demo ↗
+            </Button>
+          </div>
+        </div>
+      </article>
 
       {/* Expanded card */}
       {isExpanded && (
@@ -298,6 +305,41 @@ export default function Projects() {
           </div>
         </div>
       )}
+    </>
+  );
+}
+
+export default function Projects() {
+  return (
+    <section
+      id="projects"
+      className="border-t border-black/10 bg-[#FFFCF9] py-20 dark:border-white/10 dark:!bg-[#0A0A0A] sm:py-28"
+    >
+      <Container>
+        <ScrollReveal direction="left">
+          <div className="mb-10">
+            <p className="text-sm font-medium uppercase tracking-[0.2em] text-[#FF4D00]">
+              Selected work
+            </p>
+
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight dark:text-white sm:text-4xl">
+              Projects I've built.
+            </h2>
+          </div>
+        </ScrollReveal>
+
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+          {projects.map((project, index) => (
+            <ScrollReveal
+              key={project.title}
+              direction="right"
+              delay={index * 100}
+            >
+              <ProjectCard project={project} />
+            </ScrollReveal>
+          ))}
+        </div>
+      </Container>
     </section>
   );
 }
