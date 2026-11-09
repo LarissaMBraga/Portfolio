@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Container from "./Container";
 import ScrollReveal from "./ScrollRevel";
 import { Button } from "./ui/Button";
@@ -75,6 +76,9 @@ function ProjectCard({ project }: { project: Project }) {
   useEffect(() => {
     if (!isExpanded) return;
 
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setIsExpanded(false);
@@ -97,6 +101,7 @@ function ProjectCard({ project }: { project: Project }) {
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
     };
   }, [isExpanded, project.images.length]);
 
@@ -212,107 +217,118 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
       </article>
 
-      {isExpanded && (
-        <div
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm sm:p-6"
-          onClick={closeProject}
-        >
+      {isExpanded &&
+        createPortal(
           <div
-            className="relative w-full max-w-3xl overflow-hidden rounded-3xl bg-[#FFFCF9] shadow-2xl dark:bg-[#111111]"
-            onClick={(event) => event.stopPropagation()}
+            className="fixed inset-0 z-[9999] overflow-y-auto bg-black/75 backdrop-blur-sm"
+            onClick={closeProject}
           >
-            <button
-              type="button"
-              onClick={closeProject}
-              aria-label="Close project"
-              className="absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-lg text-white backdrop-blur-sm transition hover:bg-black"
-            >
-              ×
-            </button>
-
-            <div className="relative flex h-[45vh] items-center justify-center bg-[#0A0A0A]">
-              <img
-                src={project.images[currentImage]}
-                alt={`${project.title} screenshot ${currentImage + 1}`}
-                className="h-full w-full object-contain p-3 sm:p-5"
-              />
-
-              <button
-                type="button"
-                onClick={previousImage}
-                aria-label="Previous image"
-                className="absolute left-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/65 text-xl text-white backdrop-blur-sm transition hover:bg-black"
+            <div className="flex min-h-full items-center justify-center p-4 sm:p-6">
+              <div
+                role="dialog"
+                aria-modal="true"
+                aria-label={`${project.title} project preview`}
+                className="relative my-auto w-full max-w-5xl overflow-hidden rounded-3xl bg-[#FFFCF9] shadow-2xl dark:bg-[#111111]"
+                onClick={(event) => event.stopPropagation()}
               >
-                ‹
-              </button>
+                <button
+                  type="button"
+                  onClick={closeProject}
+                  aria-label="Close project"
+                  className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-black/70 text-xl text-white backdrop-blur-sm transition hover:bg-black"
+                >
+                  ×
+                </button>
 
-              <button
-                type="button"
-                onClick={nextImage}
-                aria-label="Next image"
-                className="absolute right-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/65 text-xl text-white backdrop-blur-sm transition hover:bg-black"
-              >
-                ›
-              </button>
-
-              <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-1.5">
-                {project.images.map((_, index) => (
-                  <span
-                    key={index}
-                    className={`h-1.5 rounded-full transition-all ${
-                      index === currentImage
-                        ? "w-5 bg-white"
-                        : "w-1.5 bg-white/50"
-                    }`}
+                <div className="relative flex h-[65vh] min-h-[260px] max-h-[720px] items-center justify-center bg-[#0A0A0A]">
+                  <img
+                    src={project.images[currentImage]}
+                    alt={`${project.title} screenshot ${currentImage + 1}`}
+                    className="h-full w-full object-contain p-3 sm:p-6"
                   />
-                ))}
-              </div>
-            </div>
 
-            <div className="p-6 sm:p-7">
-              <h3 className="text-2xl font-semibold tracking-tight dark:text-white">
-                {project.title}
-              </h3>
-
-              <p className="mt-3 text-sm leading-6 text-black/65 dark:text-white/65">
-                {project.description}
-              </p>
-
-              <div className="mt-4 flex flex-wrap gap-2">
-                {project.technologies.map((technology) => (
-                  <span
-                    key={technology}
-                    className="rounded-full border border-black/10 bg-black/[0.03] px-2.5 py-1 text-xs font-medium text-black/70 dark:border-white/10 dark:bg-white/[0.05] dark:text-white/70"
+                  <button
+                    type="button"
+                    onClick={previousImage}
+                    aria-label="Previous image"
+                    className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/65 text-2xl text-white backdrop-blur-sm transition hover:bg-black sm:left-5"
                   >
-                    {technology}
-                  </span>
-                ))}
-              </div>
+                    ‹
+                  </button>
 
-              <div className="mt-5 flex gap-3">
-                <Button
-                  href={project.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  variant="ghost"
-                  className="dark:border-white/15 dark:bg-white/[0.05] dark:text-white dark:hover:border-white/30"
-                >
-                  GitHub ↗
-                </Button>
+                  <button
+                    type="button"
+                    onClick={nextImage}
+                    aria-label="Next image"
+                    className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/65 text-2xl text-white backdrop-blur-sm transition hover:bg-black sm:right-5"
+                  >
+                    ›
+                  </button>
 
-                <Button
-                  href={project.demo}
-                  target="_blank"
-                  rel="noreferrer"
-                  variant="primary"
-                >
-                  Live Demo ↗
-                </Button>
+                  <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-1.5">
+                    {project.images.map((_, index) => (
+                      <button
+                        key={index}
+                        type="button"
+                        onClick={() => setCurrentImage(index)}
+                        aria-label={`Show image ${index + 1}`}
+                        aria-current={index === currentImage}
+                        className={`h-2 rounded-full transition-all ${
+                          index === currentImage
+                            ? "w-6 bg-white"
+                            : "w-2 bg-white/50 hover:bg-white/80"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                <div className="p-6 sm:p-8">
+                  <h3 className="text-2xl font-semibold tracking-tight dark:text-white">
+                    {project.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-6 text-black/65 dark:text-white/65">
+                    {project.description}
+                  </p>
+
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {project.technologies.map((technology) => (
+                      <span
+                        key={technology}
+                        className="rounded-full border border-black/10 bg-black/[0.03] px-2.5 py-1 text-xs font-medium text-black/70 dark:border-white/10 dark:bg-white/[0.05] dark:text-white/70"
+                      >
+                        {technology}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="mt-5 flex gap-3">
+                    <Button
+                      href={project.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      variant="ghost"
+                      className="dark:border-white/15 dark:bg-white/[0.05] dark:text-white dark:hover:border-white/30"
+                    >
+                      GitHub ↗
+                    </Button>
+
+                    <Button
+                      href={project.demo}
+                      target="_blank"
+                      rel="noreferrer"
+                      variant="primary"
+                    >
+                      Live Demo ↗
+                    </Button>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </>
   );
 }
