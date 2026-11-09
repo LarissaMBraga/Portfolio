@@ -17,7 +17,7 @@ const projects: Project[] = [
   {
     title: "LoveCycle",
     description:
-  "A menstrual cycle tracking app built with Angular and TypeScript, allowing users to track cycle phases, symptoms, mood, and personal notes.",
+      "A menstrual cycle tracking app built with Angular and TypeScript, allowing users to track cycle phases, symptoms, mood, and personal notes.",
     technologies: [
       "Angular",
       "TypeScript",
@@ -44,6 +44,26 @@ const projects: Project[] = [
       "/projects/pokemon/image1.png",
       "/projects/pokemon/image2.png",
       "/projects/pokemon/image3.png",
+    ],
+  },
+  {
+    title: "BOTANICA",
+    description:
+      "A personal plant journal application built with React and TypeScript, allowing users to organize their plant collections, track watering routines, upload photos, and document each plant's growth.",
+    technologies: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "CSS",
+      "Framer Motion",
+      "LocalStorage",
+    ],
+    github: "https://github.com/LarissaMBraga/botanica",
+    demo: "https://larissambraga.github.io/Botanica/",
+    images: [
+      "/projects/botanica/image1.png",
+      "/projects/botanica/image2.png",
+      "/projects/botanica/image3.png",
     ],
   },
 ];
@@ -102,7 +122,6 @@ function ProjectCard({ project }: { project: Project }) {
         onClick={() => setIsExpanded(true)}
         className="group mx-auto w-full max-w-2xl cursor-pointer overflow-hidden rounded-3xl border border-black/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-white/10 dark:bg-white/[0.03]"
       >
-        {/* Image */}
         <div className="relative aspect-[16/9] overflow-hidden bg-[#0A0A0A]">
           <img
             src={project.images[currentImage]}
@@ -110,7 +129,6 @@ function ProjectCard({ project }: { project: Project }) {
             className="h-full w-full object-contain p-1 transition-transform duration-500 group-hover:scale-[1.01]"
           />
 
-          {/* Previous */}
           <button
             type="button"
             onClick={(event) => {
@@ -123,7 +141,6 @@ function ProjectCard({ project }: { project: Project }) {
             ‹
           </button>
 
-          {/* Next */}
           <button
             type="button"
             onClick={(event) => {
@@ -136,7 +153,6 @@ function ProjectCard({ project }: { project: Project }) {
             ›
           </button>
 
-          {/* Indicators */}
           <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
             {project.images.map((_, index) => (
               <span
@@ -151,7 +167,6 @@ function ProjectCard({ project }: { project: Project }) {
           </div>
         </div>
 
-        {/* Card information */}
         <div className="p-5 sm:p-6">
           <h3 className="text-xl font-semibold tracking-tight dark:text-white">
             {project.title}
@@ -197,7 +212,6 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
       </article>
 
-      {/* Expanded card */}
       {isExpanded && (
         <div
           className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm sm:p-6"
@@ -207,7 +221,6 @@ function ProjectCard({ project }: { project: Project }) {
             className="relative w-full max-w-3xl overflow-hidden rounded-3xl bg-[#FFFCF9] shadow-2xl dark:bg-[#111111]"
             onClick={(event) => event.stopPropagation()}
           >
-            {/* Close */}
             <button
               type="button"
               onClick={closeProject}
@@ -217,7 +230,6 @@ function ProjectCard({ project }: { project: Project }) {
               ×
             </button>
 
-            {/* Expanded image */}
             <div className="relative flex h-[45vh] items-center justify-center bg-[#0A0A0A]">
               <img
                 src={project.images[currentImage]}
@@ -225,7 +237,6 @@ function ProjectCard({ project }: { project: Project }) {
                 className="h-full w-full object-contain p-3 sm:p-5"
               />
 
-              {/* Previous */}
               <button
                 type="button"
                 onClick={previousImage}
@@ -235,7 +246,6 @@ function ProjectCard({ project }: { project: Project }) {
                 ‹
               </button>
 
-              {/* Next */}
               <button
                 type="button"
                 onClick={nextImage}
@@ -245,7 +255,6 @@ function ProjectCard({ project }: { project: Project }) {
                 ›
               </button>
 
-              {/* Indicators */}
               <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-1.5">
                 {project.images.map((_, index) => (
                   <span
@@ -260,7 +269,6 @@ function ProjectCard({ project }: { project: Project }) {
               </div>
             </div>
 
-            {/* Expanded content */}
             <div className="p-6 sm:p-7">
               <h3 className="text-2xl font-semibold tracking-tight dark:text-white">
                 {project.title}
