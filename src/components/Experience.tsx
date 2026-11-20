@@ -1,8 +1,90 @@
+
 import Container from "./Container";
 import ScrollReveal from "./ScrollRevel";
 import { EXPERIENCE } from "../lib/constants";
 
 export default function Experience() {
+  const experiences = [
+    {
+      company: "Zenvio Solutions",
+      role: "Frontend Web Development Intern",
+      period: "Oct 15, 2026 – Nov 24, 2026",
+      description:
+        "Completed a six-week remote internship focused on Frontend Web Development, with one practical project deliverable per week. Developed multiple applications, including CODE ATLAS, BOTANICA, Pokémon Explorer, LoveCycle, and Hotel Booking Platform. Gained hands-on experience building responsive interfaces, reusable components, interactive features, and complete frontend applications. Worked with modern React ecosystems, TypeScript, API integration, application architecture, data visualization, animations, and UI development. Strengthened problem-solving, independent development, project organization, and the ability to turn requirements into functional applications.",
+      
+technologies: [
+  "JavaScript",
+  "TypeScript",
+  "React",
+  "Angular",
+  "Next.js",
+  "Vite",
+  "Tailwind CSS",
+  "CSS",
+  "SCSS",
+  "React Router",
+  "Zustand",
+  "React Query",
+  "Axios",
+  "React Hook Form",
+  "Zod",
+  "REST APIs",
+  "GitHub API",
+  "Supabase",
+  "Firebase Authentication",
+  "LocalStorage",
+  "JSON Server",
+  "React Flow",
+  "Recharts",
+  "Framer Motion",
+  "Lucide React",
+  "Shiki",
+  "Tree-sitter",
+  "date-fns",
+  "jsPDF",
+  "Playwright",
+  "Vitest",
+  "React Testing Library",
+  "ESLint",
+  "Git",
+  "GitHub",
+  "Vercel",
+  "GitHub Pages",
+  "Netlify",
+],
+    },
+    {
+      company: "CI&T",
+      role: "Software Developer | Full Stack Jr",
+      period: "Jan 2025 – May 2026",
+      description:
+        "Contributed to international software development projects, working across frontend and backend activities in collaborative development environments. Developed and maintained application features, integrated REST APIs, used API testing tools, supported database migrations, implemented chatbot functionality, and investigated production issues. Collaborated with international teams throughout the software development lifecycle, working with established codebases, technical requirements, and development workflows. Gained professional experience in frontend and full-stack development, component-based architecture, software testing, system integration, debugging, and collaborative project delivery.",
+     
+technologies: [
+  "JavaScript",
+  "TypeScript",
+  "HTML5",
+  "CSS3",
+  "React",
+  "Vue.js",
+  "REST APIs",
+  "Postman",
+  "Jest",
+  "Git",
+  "GitHub",
+  "Azure",
+  "Jira",
+  "SQL",
+  "Database Migrations",
+  "Chatbot Development",
+  "Agile",
+  "Scrum",
+  "Code Review",
+],
+    },
+    ...EXPERIENCE.filter((job) => job.company !== "CI&T"),
+  ];
+
   return (
     <section id="experience" className="bg-[#F5F1EC] py-20 sm:py-28">
       <Container>
@@ -19,7 +101,7 @@ export default function Experience() {
         </ScrollReveal>
 
         <div className="space-y-6">
-          {EXPERIENCE.map((job, index) => (
+          {experiences.map((job, index) => (
             <ScrollReveal
               key={`${job.company}-${job.period}`}
               direction={index % 2 === 0 ? "right" : "left"}
