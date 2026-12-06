@@ -46,6 +46,29 @@ const projects: Project[] = [
     ],
   },
   {
+    title: "HabitFlow",
+    description:
+      "A mobile habit-tracking app built with React Native and Expo, helping users build consistent routines with flexible scheduling, reminders, calendar, statistics and streaks, categories, and light and dark themes, in English, Portuguese and Spanish.",
+    technologies: [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Expo Router",
+      "Firebase",
+      "AsyncStorage",
+      "Expo Notifications",
+    ],
+    github: "https://github.com/LarissaMBraga/HabitFlow",
+    demo: "https://larissambraga.github.io/HabitFlow/",
+    images: [
+      "/projects/habitflow/image1.png",
+      "/projects/habitflow/image2.png",
+      "/projects/habitflow/image3.png",
+      "/projects/habitflow/image4.png",
+      "/projects/habitflow/image5.png",
+    ],
+  },
+  {
     title: "Hotel Booking Platform",
     description:
       "A hotel booking and management platform featuring dedicated experiences for guests, receptionists, and administrators, with room management, reservations, checkout, analytics, and PDF invoices.",

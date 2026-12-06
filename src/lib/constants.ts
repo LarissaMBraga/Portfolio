@@ -5,7 +5,7 @@ export const PERSONAL_INFO = {
   headline: "Building thoughtful digital experiences.",
   email: "larissambraga2005@gmail.com",
   linkedin: "https://www.linkedin.com/in/larissa-braga128",
-  github: "https://github.com/LarissMBraga",
+  github: "https://github.com/LarissaMBraga",
 };
 
 export const ABOUT_TEXT =
