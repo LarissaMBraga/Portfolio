@@ -8,6 +8,7 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import BentoGrid from "./components/BentoGrid";
 import Projects from "./components/Projects";
+import Articles from "./components/Articles";
 
 export default function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -45,6 +46,7 @@ export default function App() {
         <main>
           <Hero />
           <Projects />
+          <Articles />
           <About />
           <Experience />
           <BentoGrid />
