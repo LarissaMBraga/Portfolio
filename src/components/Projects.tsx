@@ -61,11 +61,9 @@ const projects: Project[] = [
     github: "https://github.com/LarissaMBraga/HabitFlow",
     demo: "https://larissambraga.github.io/HabitFlow/",
     images: [
-      "/projects/habitflow/image1.png",
-      "/projects/habitflow/image2.png",
-      "/projects/habitflow/image3.png",
-      "/projects/habitflow/image4.png",
-      "/projects/habitflow/image5.png",
+      "/projects/habitflow/today.jpg",
+      "/projects/habitflow/habits.jpg",
+      "/projects/habitflow/statistics.jpg",
     ],
   },
   {
