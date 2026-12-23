@@ -55,8 +55,8 @@ technologies: [
     },
     {
       company: "CI&T",
-      role: "Software Developer | Full Stack Jr",
-      period: "Jan 2025 – May 2026",
+      role: "Full Stack Developer Jr, frontend focus",
+      period: "Jan 2025 – Apr 2026",
       description:
         "Contributed to international software development projects, working across frontend and backend activities in collaborative development environments. Developed and maintained application features, integrated REST APIs, used API testing tools, supported database migrations, implemented chatbot functionality, and investigated production issues. Collaborated with international teams throughout the software development lifecycle, working with established codebases, technical requirements, and development workflows. Gained professional experience in frontend and full-stack development, component-based architecture, software testing, system integration, debugging, and collaborative project delivery.",
      

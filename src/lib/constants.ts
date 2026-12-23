@@ -14,8 +14,8 @@ export const ABOUT_TEXT =
 export const EXPERIENCE = [
   {
     company: "CI&T",
-    role: "Software Developer | Full Stack",
-    period: "January 2025 – May 2026",
+    role: "Full Stack Developer, frontend focus",
+    period: "January 2025 – April 2026",
     description:
       "Worked on international software projects, contributing to frontend development, API integration, database migrations, chatbot features, and production issue resolution.",
     technologies: [
