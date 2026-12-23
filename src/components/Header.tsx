@@ -5,6 +5,7 @@ import ThemeToggle from "./ThemeToggle";
 const navigation = [
   { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
+  { label: "Articles", href: "#articles" },
   { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
   { label: "Education", href: "#education" },

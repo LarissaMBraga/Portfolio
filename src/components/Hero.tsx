@@ -103,7 +103,10 @@ export default function Hero() {
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button href="#skills">Explore skills</Button>
+                <Button href="#projects">Explore projects</Button>
+                <Button href="/Larissa_Moreira_Braga_Resume.pdf" target="_blank" rel="noreferrer" variant="ghost-dark">
+                  Download resume
+                </Button>
                 <Button href={`mailto:${PERSONAL_INFO.email}`} variant="ghost-dark">
                   Let&apos;s talk
                 </Button>

@@ -18,7 +18,7 @@ const projects: Project[] = [
   {
     title: "Code Atlas",
     description:
-      "A GitHub repository analysis platform that helps developers understand codebases through interactive architecture visualization, code exploration, dependency analysis, and code health insights.",
+      "A GitHub repository analysis platform that helps developers understand codebases through interactive architecture visualization, code exploration, dependency analysis, and code health insights. I built it to make large, unfamiliar codebases easier to explore visually instead of reading file by file.",
     technologies: [
       "Next.js",
       "TypeScript",
@@ -31,24 +31,24 @@ const projects: Project[] = [
     github: "https://github.com/LarissaMBraga/CodeAtlas",
     demo: "https://code-atlas-kohl.vercel.app/",
     images: [
-      "/projects/code-atlas/image1.png",
-      "/projects/code-atlas/image2.png",
-      "/projects/code-atlas/image3.png",
-      "/projects/code-atlas/image4.png",
-      "/projects/code-atlas/image5.png",
-      "/projects/code-atlas/image6.png",
-      "/projects/code-atlas/image7.png",
-      "/projects/code-atlas/image8.png",
-      "/projects/code-atlas/image9.png",
-      "/projects/code-atlas/image10.png",
-      "/projects/code-atlas/image11.png",
-      "/projects/code-atlas/image12.png",
+      "/projects/code-atlas/image1.webp",
+      "/projects/code-atlas/image2.webp",
+      "/projects/code-atlas/image3.webp",
+      "/projects/code-atlas/image4.webp",
+      "/projects/code-atlas/image5.webp",
+      "/projects/code-atlas/image6.webp",
+      "/projects/code-atlas/image7.webp",
+      "/projects/code-atlas/image8.webp",
+      "/projects/code-atlas/image9.webp",
+      "/projects/code-atlas/image10.webp",
+      "/projects/code-atlas/image11.webp",
+      "/projects/code-atlas/image12.webp",
     ],
   },
   {
     title: "HabitFlow",
     description:
-      "A mobile habit-tracking app built with React Native and Expo, helping users build consistent routines with flexible scheduling, reminders, calendar, statistics and streaks, categories, and light and dark themes, in English, Portuguese and Spanish.",
+      "A mobile habit-tracking app built with React Native and Expo, helping users build consistent routines with flexible scheduling, reminders, calendar, statistics and streaks, categories, and light and dark themes, in English, Portuguese and Spanish. I designed it around flexible schedules because fixed daily reminders do not fit every routine.",
     technologies: [
       "React Native",
       "Expo",
@@ -61,17 +61,17 @@ const projects: Project[] = [
     github: "https://github.com/LarissaMBraga/HabitFlow",
     demo: "https://larissambraga.github.io/HabitFlow/",
     images: [
-      "/projects/habitflow/image1.png",
-      "/projects/habitflow/image2.png",
-      "/projects/habitflow/image3.png",
-      "/projects/habitflow/image4.png",
-      "/projects/habitflow/image5.png",
+      "/projects/habitflow/image1.webp",
+      "/projects/habitflow/image2.webp",
+      "/projects/habitflow/image3.webp",
+      "/projects/habitflow/image4.webp",
+      "/projects/habitflow/image5.webp",
     ],
   },
   {
     title: "Hotel Booking Platform",
     description:
-      "A hotel booking and management platform featuring dedicated experiences for guests, receptionists, and administrators, with room management, reservations, checkout, analytics, and PDF invoices.",
+      "A hotel booking and management platform featuring dedicated experiences for guests, receptionists, and administrators, with room management, reservations, checkout, analytics, and PDF invoices. I separated the guest, receptionist and admin flows so each role only sees what it needs.",
     technologies: [
       "React",
       "TypeScript",
@@ -84,20 +84,20 @@ const projects: Project[] = [
     github: "https://github.com/LarissaMBraga/Hotel-Booking-Platform",
     demo: "https://larissambraga.github.io/Hotel-Booking-Platform/",
     images: [
-      "/projects/hotel/image1.png",
-      "/projects/hotel/image2.png",
-      "/projects/hotel/image3.png",
-      "/projects/hotel/image4.png",
-      "/projects/hotel/image5.png",
-      "/projects/hotel/image6.png",
-      "/projects/hotel/image7.png",
-      "/projects/hotel/image8.png",
+      "/projects/hotel/image1.webp",
+      "/projects/hotel/image2.webp",
+      "/projects/hotel/image3.webp",
+      "/projects/hotel/image4.webp",
+      "/projects/hotel/image5.webp",
+      "/projects/hotel/image6.webp",
+      "/projects/hotel/image7.webp",
+      "/projects/hotel/image8.webp",
     ],
   },
   {
     title: "Botanica",
     description:
-      "A personal plant journal application built with React and TypeScript, allowing users to organize their plant collections, track watering routines, upload photos, and document each plant's growth.",
+      "A personal plant journal application built with React and TypeScript, allowing users to organize their plant collections, track watering routines, upload photos, and document each plant's growth. I kept the data local and simple so the journal works without an account.",
     technologies: [
       "React",
       "TypeScript",
@@ -109,28 +109,28 @@ const projects: Project[] = [
     github: "https://github.com/LarissaMBraga/botanica",
     demo: "https://larissambraga.github.io/Botanica/",
     images: [
-      "/projects/botanica/image1.png",
-      "/projects/botanica/image2.png",
-      "/projects/botanica/image3.png",
+      "/projects/botanica/image1.webp",
+      "/projects/botanica/image2.webp",
+      "/projects/botanica/image3.webp",
     ],
   },
   {
     title: "Pokémon Explorer",
     description:
-      "An interactive Pokémon exploration experience featuring Pokémon discovery, detailed information, and evolution navigation.",
+      "An interactive Pokémon exploration experience featuring Pokémon discovery, detailed information, and evolution navigation. I focused on fast search and clear detail pages so exploring feels immediate.",
     technologies: ["React", "TypeScript","Vite", "Framer Motion", "Tailwind CSS", "REST API"],
     github: "https://github.com/LarissaMBraga/Pokemon-Explorer",
     demo: "https://pokeverselarissa.netlify.app/",
     images: [
-      "/projects/pokemon/image1.png",
-      "/projects/pokemon/image2.png",
-      "/projects/pokemon/image3.png",
+      "/projects/pokemon/image1.webp",
+      "/projects/pokemon/image2.webp",
+      "/projects/pokemon/image3.webp",
     ],
   },
   {
     title: "LoveCycle",
     description:
-      "A menstrual cycle tracking app built with Angular and TypeScript, allowing users to track cycle phases, symptoms, mood, and personal notes.",
+      "A menstrual cycle tracking app built with Angular and TypeScript, allowing users to track cycle phases, symptoms, mood, and personal notes. I built it in Angular to practice a different framework from my usual React work.",
     technologies: [
       "Angular",
       "TypeScript",
@@ -141,9 +141,9 @@ const projects: Project[] = [
     github: "https://github.com/LarissaMBraga/LoveCycle",
     demo: "https://larissambraga.github.io/LoveCycle/",
     images: [
-      "/projects/lovecycle/image2.png",
-      "/projects/lovecycle/image3.png",
-      "/projects/lovecycle/image4.png",
+      "/projects/lovecycle/image2.webp",
+      "/projects/lovecycle/image3.webp",
+      "/projects/lovecycle/image4.webp",
     ],
   },
 ];
