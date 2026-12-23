@@ -17,8 +17,7 @@ interface Project {
 const projects: Project[] = [
   {
     title: "Code Atlas",
-    description:
-      "A GitHub repository analysis platform that helps developers understand codebases through interactive architecture visualization, code exploration, dependency analysis, and code health insights. I built it to make large, unfamiliar codebases easier to explore visually instead of reading file by file.",
+    description: "A platform to explore GitHub repositories visually, with architecture, dependencies and code health in one place.",
     technologies: [
       "Next.js",
       "TypeScript",
@@ -47,8 +46,7 @@ const projects: Project[] = [
   },
   {
     title: "HabitFlow",
-    description:
-      "A mobile habit-tracking app built with React Native and Expo, helping users build consistent routines with flexible scheduling, reminders, calendar, statistics and streaks, categories, and light and dark themes, in English, Portuguese and Spanish. I designed it around flexible schedules because fixed daily reminders do not fit every routine.",
+    description: "A habit-tracking app with flexible schedules, reminders, calendar and statistics, in three languages.",
     technologies: [
       "React Native",
       "Expo",
@@ -70,8 +68,7 @@ const projects: Project[] = [
   },
   {
     title: "Hotel Booking Platform",
-    description:
-      "A hotel booking and management platform featuring dedicated experiences for guests, receptionists, and administrators, with room management, reservations, checkout, analytics, and PDF invoices. I separated the guest, receptionist and admin flows so each role only sees what it needs.",
+    description: "A hotel platform with separate flows for guests, receptionists and admins, from booking to PDF invoice.",
     technologies: [
       "React",
       "TypeScript",
@@ -96,8 +93,7 @@ const projects: Project[] = [
   },
   {
     title: "Botanica",
-    description:
-      "A personal plant journal application built with React and TypeScript, allowing users to organize their plant collections, track watering routines, upload photos, and document each plant's growth. I kept the data local and simple so the journal works without an account.",
+    description: "A plant journal to organize collections, track watering and document growth with photos.",
     technologies: [
       "React",
       "TypeScript",
@@ -116,8 +112,7 @@ const projects: Project[] = [
   },
   {
     title: "Pokémon Explorer",
-    description:
-      "An interactive Pokémon exploration experience featuring Pokémon discovery, detailed information, and evolution navigation. I focused on fast search and clear detail pages so exploring feels immediate.",
+    description: "A fast way to discover Pokémon, see details and follow evolution chains.",
     technologies: ["React", "TypeScript","Vite", "Framer Motion", "Tailwind CSS", "REST API"],
     github: "https://github.com/LarissaMBraga/Pokemon-Explorer",
     demo: "https://pokeverselarissa.netlify.app/",
@@ -129,8 +124,7 @@ const projects: Project[] = [
   },
   {
     title: "LoveCycle",
-    description:
-      "A menstrual cycle tracking app built with Angular and TypeScript, allowing users to track cycle phases, symptoms, mood, and personal notes. I built it in Angular to practice a different framework from my usual React work.",
+    description: "A cycle-tracking app for phases, symptoms, mood and notes, built with Angular.",
     technologies: [
       "Angular",
       "TypeScript",
