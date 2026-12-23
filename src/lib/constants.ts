@@ -110,4 +110,5 @@ export const LANGUAGES = [
   { name: "Portuguese", level: "Native" },
   { name: "English", level: "Advanced" },
   { name: "Spanish", level: "Basic" },
+  { name: "Italian", level: "Basic" },
 ];
